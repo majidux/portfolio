@@ -1,0 +1,109 @@
+@import "./publicSassVariables";
+
+@mixin margin($values...) {
+  @each $var in $values {
+    margin: #{$var};
+  }
+}
+
+@mixin padding($values...) {
+  @each $var in $values {
+    padding: #{$var};
+  }
+}
+
+body {
+  margin: 0;
+  background-color: $primaryColor;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: $cDarkBlue;
+}
+
+.highlight {
+  background-color: $highlight;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-space-evenly {
+  justify-content: space-evenly;
+}
+
+.justify-space-between {
+  justify-content: space-between;
+}
+
+.row {
+  flex-direction: row;
+}
+
+.column {
+  flex-direction: column;
+}
+
+.row-reverse {
+  flex-direction: row-reverse;
+}
+
+.column-reverse {
+  flex-direction: column-reverse;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.tiny-margin {
+  @include margin($tinySpace);
+}
+
+.small-margin {
+  @include margin($smallSpace);
+}
+
+.tiny-margin-vertical {
+  @include margin($tinySpace 0);
+}
+
+.small-margin-vertical {
+  @include margin($smallSpace 0);
+}
+
+.medium-margin-vertical {
+  @include margin($mediumSpace 0);
+}
+
+.large-margin-vertical {
+  @include margin($largeSpace 0);
+}
+
+.xLarge-margin-vertical {
+  @include margin($xLargeSpace 0);
+}
+
+.tiny-margin-horizontal {
+  @include margin(0 $tinySpace);
+}
+
+.small-margin-horizontal {
+  @include margin(0 $smallSpace);
+}
+
+.tiny-padding-horizontal {
+  @include padding(0 $tinySpace);
+}

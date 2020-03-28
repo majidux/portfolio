@@ -1,0 +1,27 @@
+@import "./publicSassVariables.scss";
+
+@mixin theme($color, $size, $weight) {
+  color: $color;
+  font-size: $size;
+  font-weight: $weight;
+}
+
+.darkBlue-bold-xLarge {
+  @include theme($cDarkBlue, $xLarge, $bold);
+}
+
+.pink-semibold-medium {
+  @include theme($cPink, $medium, $semiBold);
+}
+
+.darkBlue-semibold-medium {
+  @include theme($cDarkBlue, $medium, $semiBold);
+}
+
+.gray-regular-small {
+  @include theme($cGray, $small, $regular);
+}
+
+.darkBlue-semiBold-tiny {
+  @include theme($cDarkBlue, $tiny, $semiBold);
+}
