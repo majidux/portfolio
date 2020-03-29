@@ -1,4 +1,4 @@
-@import "./publicSassVariables";
+@import "./publicSassVariables.scss";
 
 @mixin margin($values...) {
   @each $var in $values {

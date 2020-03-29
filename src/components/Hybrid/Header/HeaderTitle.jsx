@@ -1,4 +1,5 @@
 import { React, useState, Button, swal } from "../../../utilities";
+import "./headerStyles.module.scss";
 
 const HeaderTitle = () => {
   const [show, setShow] = useState(false);

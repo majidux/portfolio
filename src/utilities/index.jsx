@@ -7,9 +7,6 @@ import Home from "../pages/homePage/Home";
 import Header from "../components/Hybrid/Header/Header";
 import Button from "../components/Infrastructure/Button/Button";
 
-import "../assets/publicSassStyles.scss";
-import "../assets/publicSassText.scss";
-
 export {
   React,
   PureComponent,

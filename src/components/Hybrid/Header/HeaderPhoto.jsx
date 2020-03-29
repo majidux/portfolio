@@ -5,7 +5,7 @@ import {
   useSpring,
   animated
 } from "../../../utilities";
-import "./headerStyles.scss";
+import styles from "./headerStyles.module.scss";
 
 const calc = (x, y) => [x - window.innerWidth / 2, y - window.innerHeight / 2];
 // const trans1 = (x, y) => `translate3d(${x / 10}px,${y / 10}px,0)`;
@@ -19,22 +19,22 @@ const HeaderPhoto = () => {
     config: { mass: 10, tension: 550, friction: 140 }
   }));
   return (
-    <div className="header-photo-container">
+    <div className={styles.headerPhotoPontainer}>
       <animated.div
         onMouseMove={({ clientX: x, clientY: y }) => set({ xy: calc(x, y) })}
-        className="card1"
+        className={styles.card1}
         // style={{ transform: props.xy.interpolate(trans1) }}
       />
       <animated.div
-        className="card2"
+        className={styles.card2}
         style={{ transform: props.xy.interpolate(trans2) }}
       />
       <animated.div
-        className="card3"
+        className={styles.card3}
         style={{ transform: props.xy.interpolate(trans3) }}
       />
       <animated.div
-        className="card4"
+        className={styles.card4}
         style={{ transform: props.xy.interpolate(trans4) }}
       />
     </div>

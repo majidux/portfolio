@@ -1,11 +1,13 @@
 import { React } from "../../../utilities";
-import "./buttonStyles.scss";
+import styles from "./buttonStyles.module.scss";
 
 export default props => {
   const { className, type, title, onClick } = props;
   return (
     <div {...{ onClick, className }}>
-      <span className="button-parent darkBlue-semiBold-tiny">{title}</span>
+      <span className={[`${styles.buttonParent} darkBlue-semiBold-tiny`]}>
+        {title}
+      </span>
     </div>
   );
 };

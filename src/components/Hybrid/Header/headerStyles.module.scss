@@ -1,4 +1,4 @@
-@import "../../../assets/publicSassVariables";
+@import "../../../assets/styles/publicSassVariables.scss";
 
 .headerContainer {
   // background-color: lightgreen !important;
@@ -24,29 +24,29 @@
   height: 30ch;
   //   max-width: 50ch;
   //   max-height: 50ch;
-  background-image: url(https://image.flaticon.com/icons/svg/119/119596.svg);
+  background-image: url("../../../assets/images/island.svg");
 }
 
 .card2 {
   width: 5ch;
   height: 5ch;
-  background-image: url(https://image.flaticon.com/icons/svg/789/789395.svg);
+  background-image: url("../../../assets/images/sun.svg");
 }
 
 .card3 {
   opacity: 0.9;
   width: 5ch;
   height: 5ch;
-  background-image: url(https://image.flaticon.com/icons/svg/414/414927.svg);
+  background-image: url("../../../assets/images/cloud.svg");
 }
 
 .card4 {
   width: 15ch;
   height: 15ch;
-  background-image: url(https://image.flaticon.com/icons/svg/789/789392.svg);
+  background-image: url("../../../assets/images/bird.svg");
 }
 
-.header-photo-container {
+.headerPhotoPontainer {
   //   width: 100%;
   //   height: 100%;
   display: flex;
@@ -54,7 +54,7 @@
   justify-content: center;
 }
 
-.header-contact-info {
+.headerContactInfo {
   background-color: white;
   position: absolute;
   right: 0;
@@ -67,7 +67,7 @@
   height: 55px;
 }
 
-.network-items-parent:hover .network-items {
+.networkItemsParent:hover .networkItems {
   height: 50px !important;
   width: 50px !important;
   // transition-duration: 0.1s;
