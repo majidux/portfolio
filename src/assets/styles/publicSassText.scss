@@ -25,3 +25,7 @@
 .darkBlue-semiBold-tiny {
   @include theme($cDarkBlue, $tiny, $semiBold);
 }
+
+.bold-xLarge {
+  @include theme(null, $xLarge, $bold);
+}

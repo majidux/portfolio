@@ -68,6 +68,10 @@ a {
   flex-wrap: wrap;
 }
 
+.cursor-pointer {
+  cursor: pointer;
+}
+
 .tiny-margin {
   @include margin($tinySpace);
 }

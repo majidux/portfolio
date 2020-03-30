@@ -3,11 +3,6 @@ import styles from "./headerStyles.module.scss";
 
 const socialItems = [
   {
-    key: 0,
-    network: "twitter",
-    url: "https://twitter.com/majidj1993/"
-  },
-  {
     key: 1,
     network: "linkedin",
     url: "https://www.linkedin.com/in/majid-darvish-nejad/"
@@ -21,6 +16,11 @@ const socialItems = [
     key: 3,
     network: "github",
     url: "https://github.com/majidux"
+  },
+  {
+    key: 0,
+    network: "twitter",
+    url: "https://twitter.com/majidj1993/"
   }
 ];
 
