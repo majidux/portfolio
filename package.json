@@ -9,6 +9,7 @@
     "export": "next export"
   },
   "dependencies": {
+    "@sentry/react": "^5.19.2",
     "@sweetalert/with-react": "^0.1.1",
     "next": "9.3.1",
     "react": "16.13.1",

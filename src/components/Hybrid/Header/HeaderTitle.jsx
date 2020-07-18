@@ -25,8 +25,8 @@ const HeaderTitle = () => {
     enter: [
       {
         opacity: 1,
-        height: 80,
-        innerHeight: 80
+        height: "auto",
+        innerHeight: "auto"
       }
     ],
     leave: [{ color: "#0e1e45", opacity: 0, height: 0, innerHeight: 0 }],
@@ -55,23 +55,25 @@ const HeaderTitle = () => {
         NEJAD
       </span>
 
-      {transitions.map(({ item, props: { innerHeight, ...rest }, key }) => (
-        <animated.div
-          className={[`${styles.transitionsItem}`]}
-          key={key}
-          style={rest}
-          onClick={reset}
-        >
+      <div className="small-margin-vertical">
+        {transitions.map(({ item, props: { innerHeight, ...rest }, key }) => (
           <animated.div
-            style={{ overflow: "hidden", height: innerHeight }}
-            className="bold-xLarge small-margin-vertical"
+            className={[`${styles.transitionsItem}`]}
+            key={key}
+            style={rest}
+            onClick={reset}
           >
-            {item}
+            <animated.div
+              style={{ overflow: "hidden", height: innerHeight }}
+              className="bold-xLarge"
+            >
+              {item}
+            </animated.div>
           </animated.div>
-        </animated.div>
-      ))}
+        ))}
+      </div>
 
-      <span className="gray-regular-small small-margin-vertical">
+      <span className="gray-regular-small">
         A simple react developer who love to play video games and watch movies
       </span>
       <div className="d-flex row">
