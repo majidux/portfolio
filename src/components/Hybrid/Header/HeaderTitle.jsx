@@ -74,7 +74,7 @@ const HeaderTitle = () => {
       </div>
 
       <span className="gray-regular-small">
-        A simple react developer who love's to play video games and watch movies
+        A simple Frontend engineer who works with React ecosystem, loves to play video games and watch movies
       </span>
       <div className="d-flex row">
         <Button
