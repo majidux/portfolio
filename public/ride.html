@@ -14,6 +14,9 @@ main:active{cursor:grabbing}
 svg{overflow:visible;stroke:#423e39;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #garden svg{position:absolute;bottom:22%;width:min(23vw,36vh)}
 #garden .grass{bottom:8%;width:7vw}
+#garden .sapling{bottom:1%;width:min(14vw,12vh)}
+#garden .sapling.small{bottom:3%;width:min(10vw,8vh);transform:scaleX(-1)}
+nav span{background:#fff9e7;padding:5px 12px;border-radius:4px}
 #plane{position:absolute;left:8vw;top:3%;width:min(29vw,44vh);transform:rotate(-8deg)}
 #bike{position:absolute;left:10%;bottom:16%;width:min(29vw,44vh)}
 section{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
@@ -86,6 +89,10 @@ nav{font-size:18px;gap:8px}}
 const $=s=>document.querySelector(s), cards=[...document.querySelectorAll('article')];
 const [prev,next]=document.querySelectorAll('button'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
 for(let i=0;i<5;i++){
+ for(const [pos,size] of [[1,'small'],[70,''],[80,'small']]){
+   $('#garden').insertAdjacentHTML('beforeend',
+     '<svg aria-hidden="true" class="sapling '+size+'" style="left:'+(i*100+pos)+'vw" viewBox="0 0 220 240"><use href="#tree" filter="url(#ink)" stroke-width="6"/></svg>');
+ }
  for(const [id,pos] of [['tree',84],['tuft',7],['tuft',61],['tuft',93]]){
  const tree=id==='tree';
  $('#garden').insertAdjacentHTML('beforeend','<svg aria-hidden="true" class="'+(tree?'':'grass')+'" style="left:'+(i*100+pos)+'vw" viewBox="0 0 '+(tree?'220 240':'90 55')+'"><use filter="url(#ink)" href="#'+id+'"/></svg>');
