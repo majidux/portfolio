@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Majid Darvishnejad — Software Engineer</title>
+<style>
+@font-face{font-family:pen;src:url(Caveat.ttf)}
+*{box-sizing:border-box}
+body{margin:0;height:500vh;color:#383634;font:600 clamp(23px,2.4vw,48px)/1.08 pen,cursive}
+main{position:fixed;inset:0;overflow:hidden;background:#faf7ed;cursor:grab;user-select:none;touch-action:pan-y}
+main:active{cursor:grabbing}
+#paper,#road,#garden{position:absolute;inset:0;width:500vw;background:repeating-linear-gradient(90deg,transparent 0 calc(83vw - 3px),#ed969696 calc(83vw - 3px) 83vw),repeating-linear-gradient(transparent 0 calc(5.5vh - 2px),#9ebed483 5.5vh)}
+#road{top:76%;background:repeating-linear-gradient(101deg,#50674633 0 2px,transparent 2px 48px),linear-gradient(#afcd85 12%,#eacba5 13% 38%,#b5cf8c 39%,#97b97a);border-top:3px solid #637956}
+svg{overflow:visible;stroke:#423e39;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#garden svg{position:absolute;bottom:22%;width:min(23vw,36vh)}
+#garden .grass{bottom:8%;width:7vw}
+#plane{position:absolute;left:8vw;top:3%;width:min(29vw,44vh);transform:rotate(-8deg)}
+#bike{position:absolute;left:10%;bottom:16%;width:min(29vw,44vh)}
+section{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+article{position:absolute;top:34%;left:44%;width:39%;transform:rotate(-4deg);pointer-events:auto}
+article+article{top:19%;left:43%;width:34%;transform:rotate(2deg)}
+h1,h2,p{margin:0 0 .4em}
+h1{font-size:1.75em;line-height:1}
+h1 span{display:block;color:#385f93}
+h2{display:inline-block;font-size:1.24em;background:#ffc9a9;padding:.35em .7em;transform:rotate(-6deg);box-shadow:2px 4px 5px #64432625;margin-bottom:.65em}
+h2:before{content:'';position:absolute;top:-8px;left:34%;width:36%;height:19px;background:#d6bb8999;transform:rotate(5deg)}
+a{color:#245888;text-underline-offset:5px}
+a:hover{background:#ffdf80}
+nav{position:absolute;bottom:3%;width:100%;display:flex;align-items:center;justify-content:center;gap:14px;font-size:22px}
+button{cursor:pointer;background:#fff9e7;border:2px solid;border-radius:49% 53% 44% 51%;font:inherit;color:inherit;width:46px;height:42px}
+button:disabled{opacity:.42}
+#grain{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-events:none;mix-blend-mode:multiply}
+@media(max-width:720px),(orientation:portrait){
+article,article+article{left:10%;top:23%;width:81%;font-size:min(7vw,3.8vh)}
+article+article{top:13%}
+#plane{width:min(48vw,31vh);left:42%}
+#bike{width:min(55vw,34vh);left:5%}
+#garden svg{width:34vw}
+nav{font-size:18px;gap:8px}}
+@media(max-height:500px){body{font-size:4.7vh}nav{bottom:1%;font-size:16px}button{height:32px}}
+</style>
+<main>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="noise"><feTurbulence baseFrequency=".7" numOctaves="3"/></filter>
+<filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".08" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
+<g id="wheel"><circle r="49" stroke-width="6"/><circle r="44" stroke-width="1"/><path stroke-width="1.4" d="M-45 0H45M0 -45V45M-32 -32L32 32M-32 32L32 -32M-42 -17L42 17M-42 17L42 -17M-17 42L17 -42M17 42L-17 -42"/><circle r="5" fill="#ddd"/></g>
+<g id="tree"><path fill="#c99562" d="M86 236Q108 193 87 132L43 87L96 118L105 51L117 137L163 96L121 164Q114 218 143 236Q118 230 113 239L103 230Z"/>
+<path fill="#f3b5b3" d="M56 133C-13 147 -5 76 25 75Q7 26 63 36Q96 -20 137 32Q191 12 183 68C245 108 184 167 149 134Q88 173 56 133Z"/>
+<path stroke="#b86064" d="M32 98q5 14 14 1t14 1M116 59q9 12 14 -1t14 0M87 116q8 11 15 -1M61 60l9 -5"/></g>
+<g id="tuft"><path fill="#84b263" d="M9 49L1 18L18 37L24 9L29 37L46 21L37 49"/><path d="M55 48L61 14"/><path fill="#fffdf3" d="M61 16C39 23 43 2 55 9C49 -8 73 -6 65 9C82 0 84 23 67 16C78 32 51 35 61 16Z"/><circle cx="62" cy="13" r="4" fill="#ffb628"/></g>
+</defs></svg>
+<div id="paper"></div><div id="road"></div><div id="garden"></div>
+<svg id="plane" viewBox="0 0 340 172" aria-hidden="true"><g filter="url(#ink)">
+<path fill="#91bce1" d="M9 92L16 11Q28 -3 44 14L83 57Q248 3 300 58Q362 116 267 123L83 110L20 119Z"/>
+<path fill="#fffef5" d="M13 68L16 11Q28 -3 44 14L83 57Q248 3 300 58Q330 84 319 96Q127 111 13 68Z"/>
+<path fill="#fffdf5" d="M152 95L233 80L166 159Q135 184 152 95Z"/>
+<path fill="#94bed9" d="M262 39Q300 41 316 73Q273 78 262 39Z"/>
+<g fill="#b9ddf1"><circle cx="110" cy="72" r="11"/><circle cx="151" cy="65" r="11"/><circle cx="193" cy="60" r="11"/></g>
+<path d="M36 35l12 15 -12 12M26 50h10"/></g></svg>
+<section>
+<article><p>Hey, I’m</p><h1><span>Majid Darvishnejad</span>Software Engineer</h1><p>Come along for a little ride! ☺</p></article>
+<article inert><h2>About me</h2><p>I build web apps with React, NestJS and PostgreSQL.</p><p>When I close my laptop, I’m usually playing a game or watching a movie.</p></article>
+<article inert><h2 style="background:#b8d7f0">My work</h2><p>Look through my <a href="https://github.com/majidux?tab=repositories">GitHub projects</a>, try my <a href="https://codepen.io/darvishnejad">CodePen experiments</a> or explore my <a href="https://www.npmjs.com/~majiddarvish">npm packages</a>.</p></article>
+<article inert><h2 style="background:#ffe488">Learning now</h2><p>I’m exploring forward-deployed engineering (FDE) — building software alongside the people who use it.</p></article>
+<article inert><h2 style="background:#cfbfee">Say hello!</h2><p>Thanks for riding along. Want to talk about a project?</p><p><a href="https://www.linkedin.com/in/majid-darvish-nejad/">Message me on LinkedIn ↗</a></p><p style="font-size:.72em">Inspired by <a href="https://www.mr-pandas-psychologically-safe-portfolio.com/">Mr. Panda’s portfolio</a></p></article>
+</section>
+<svg id="bike" viewBox="0 0 310 234" aria-label="An orange bird riding a blue bicycle"><g filter="url(#ink)">
+<g transform="translate(60 180)"><use href="#wheel"/></g><g transform="translate(250 180)"><use href="#wheel"/></g>
+<path stroke-width="8" d="M60 180L112 110L139 188L60 180M112 110L213 104L139 188M250 180L203 78H186M112 110L102 86"/>
+<path stroke="#619bbf" stroke-width="3" d="M60 180L112 110L139 188L60 180M112 110L213 104L139 188M250 180L203 78H186"/>
+<path fill="#ac714c" d="M76 83Q109 76 133 86Q79 103 76 83M220 91L274 88L265 122L229 125Z"/>
+<path stroke="#ffdfa1" d="M227 99l41 -3M230 108l36 -3M232 116l31 -3"/>
+<circle cx="139" cy="188" r="15" fill="#f8ebd0"/>
+<g id="pedal"><path d="M120 188H158M120 182v12M158 182v12" stroke-width="5"/></g>
+<g id="bird"><path fill="#db6144" d="M102 65L45 82Q29 100 89 92Q46 118 79 113L118 82Z"/>
+<path fill="#ff984b" d="M88 76Q103 61 105 36C109 -5 181 0 174 49Q174 99 104 83Z"/>
+<path fill="#fff1cd" stroke="none" d="M133 79Q126 48 170 44Q176 75 133 79"/>
+<path fill="#ffcf44" d="M173 34Q198 39 194 51L172 49Z"/>
+<circle cx="152" cy="32" r="5" fill="#352f2d"/><path d="M133 11l-9 -8M137 10l2 -8"/>
+<path fill="#e76c41" d="M132 50Q145 81 188 77Q153 93 127 72"/>
+<path fill="#76b1ba" d="M101 43Q109 52 132 45L122 57L96 54L62 65L82 45Z"/></g></g></svg>
+<svg id="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+<nav><button aria-label="Previous stop">←</button><span aria-live="polite">Scroll or drag to ride</span><button aria-label="Next stop">→</button></nav>
+</main>
+<script>
+const $=s=>document.querySelector(s), cards=[...document.querySelectorAll('article')];
+const [prev,next]=document.querySelectorAll('button'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
+for(let i=0;i<5;i++){
+ for(const [id,pos] of [['tree',84],['tuft',7],['tuft',61],['tuft',93]]){
+ const tree=id==='tree';
+ $('#garden').insertAdjacentHTML('beforeend','<svg aria-hidden="true" class="'+(tree?'':'grass')+'" style="left:'+(i*100+pos)+'vw" viewBox="0 0 '+(tree?'220 240':'90 55')+'"><use filter="url(#ink)" href="#'+id+'"/></svg>');
+ }
+}
+let stop=-1,drag;
+function render(){
+ const p=4*scrollY/(document.documentElement.scrollHeight-innerHeight);
+ const shift=(el,n)=>el.style.translate=-p*n+'vw 0';
+ shift($('#paper'),37);shift($('#road'),97);shift($('#garden'),100);shift($('#plane'),55);
+ cards.forEach((card,i)=>{card.style.translate=(i-p)*100+'vw 0';card.inert=Math.abs(i-p)>.58});
+ const angle=p*innerWidth*310/$('#bike').clientWidth/49*180/Math.PI;
+ for(const el of document.querySelectorAll('#bike use'))el.setAttribute('transform','rotate('+angle+')');
+ $('#pedal').setAttribute('transform','rotate('+angle/2+' 139 188)');
+ $('#bird').style.translate=reduce.matches?'none':'0 '+Math.sin(angle/30)*2+'px';
+ const current=Math.round(p);
+ if(current!==stop){stop=current;$('nav span').textContent=['Scroll or drag to ride','2 / 5 · About me','3 / 5 · My work','4 / 5 · Learning','5 / 5 · Say hello'][stop]}
+ prev.disabled=p<.001;next.disabled=p>3.999;
+}
+function go(i){scrollTo({top:i*(document.documentElement.scrollHeight-innerHeight)/4,behavior:reduce.matches?'instant':'smooth'})}
+prev.onclick=()=>go(Math.ceil(scrollY/innerHeight-.001)-1);
+next.onclick=()=>go(Math.floor(scrollY/innerHeight+.001)+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(stop+1);if(e.key==='ArrowLeft')go(stop-1)});
+const stage=$('main');
+stage.onpointerdown=e=>{
+ if(e.target.closest('a,button')||e.pointerType==='touch')return;
+ stage.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,start:scrollY}
+};
+stage.onpointermove=e=>{if(!drag)return;
+ const dx=(drag.x-e.clientX)/innerWidth*innerHeight,dy=drag.y-e.clientY;
+ scrollTo(0,drag.start+(Math.abs(dx)>Math.abs(dy)?dx:dy))};
+stage.onlostpointercapture=()=>drag=null;
+addEventListener('scroll',render);addEventListener('resize',render);render();
+</script></html>
+
