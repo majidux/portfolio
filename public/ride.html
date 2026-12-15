@@ -106,6 +106,8 @@ main{perspective:115vw}
 .ride[data-sea]>g:first-child{transform-origin:50% 85%;animation:sail 2.8s ease-in-out infinite alternate}
 @keyframes sail{from{transform:rotate(-3deg) translateY(3px)}to{transform:rotate(3deg) translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.ride[data-sea]>g:first-child{animation:none}}
+#garden .persia .landmark{width:min(20vw,38vh);right:1.5%}
+@media(max-width:720px),(orientation:portrait){#garden .persia .landmark{width:min(32vw,23vh);right:4%}}
 </style>
 <main>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -119,8 +121,48 @@ main{perspective:115vw}
 
 <g id="swell"><path fill="#79b8cb" d="M0 22Q20 5 40 22T80 22T120 22T160 22T200 22T240 22T280 22T320 22T360 22T400 22V100H0Z"/><path stroke="#eff9ef" d="M22 43q12 12 24 0t24 0M120 59q12 12 24 0t24 0M300 37q12 12 24 0t24 0"/></g>
 <g id="beacon"><path fill="#83939c" d="M5 231L50 191L126 179L211 231Z"/><path fill="#fff9e8" d="M69 203L91 56H133L154 203Z"/><path fill="#db7966" d="M87 80L140 107L144 137L82 108ZM77 137L150 169L154 198L73 165Z"/><path fill="#ffd57a" d="M85 58V23H138V58Z"/><path fill="#ce6c62" d="M70 25L111 2L152 25Z"/><path d="M72 58H154M112 26V56M49 32L8 16M50 47L16 57M170 40L207 31"/></g>
-<g id="dunes"><path fill="#edbe73" d="M0 228L104 24L218 228Z"/><path fill="#bd8353" d="M104 24L137 228H218Z"/><path d="M72 89H113M38 157H80M105 191H130M79 118H96" opacity=".6"/><path fill="#62483e" d="M66 227V191H97V227Z"/><circle fill="#ef9961" cx="176" cy="48" r="32"/></g>
-<g id="ruin"><path fill="#83737d" d="M0 233L39 151L53 79L129 12L194 78L219 233Z"/><path fill="#443f50" d="M54 232Q106 10 169 232Z"/><path fill="#bba0d6" d="M16 222L8 170L22 156L43 222L56 190L68 211L62 231ZM167 230L188 159L207 175L208 232Z"/><path fill="#ffe390" d="M106 100l6 18 15 4-15 6-7 18-5-18-15-6 15-4Z"/></g>
+<g id="apadana" stroke-width="2">
+ <path fill="#efd4a3" d="M-9 199L-6 55H6L9 199ZM-15 209V199H15V209ZM-11 55L-15 43H15L11 55Z"/>
+ <path stroke="#986e4e" stroke-width="1.5" d="M-3 61L-5 194M2 61L4 194"/>
+ <path fill="#cf9964" d="M-11 43L-19 31L-15 19L-22 12L-11 15L-6 24H6L11 15L22 12L15 19L19 31L11 43Z"/>
+ <path d="M-17 30L-10 34M17 30L10 34M-6 24V38M6 24V38"/>
+</g>
+<g id="persepolis" stroke-width="2.3">
+ <title>Persepolis, ancient Persia</title>
+ <circle cx="113" cy="85" r="44" fill="#ed9863" stroke="none"/>
+ <use href="#apadana" x="27"/><use href="#apadana" x="193"/>
+ <path fill="#c9996c" d="M48 210V91H172V210H139V123H81V210Z"/>
+ <path fill="#f3d9ad" d="M43 91L37 74H183L177 91ZM47 93H173V108H47Z"/>
+ <path fill="#966a51" d="M81 210V122H139L129 133H91V210Z"/>
+ <path d="M53 82H168M62 94V107M78 94V107M143 94V107M159 94V107"/>
+ <path fill="#8bb4ac" d="M110 97L82 94L91 102L106 104L110 108L115 104L129 102L138 94Z"/>
+ <g id="guardian" fill="#eac694" stroke-width="2">
+  <path d="M41 206V158L48 141L68 133L76 163L71 206H62L60 176L52 206Z"/>
+  <path d="M43 154L37 130L32 119L44 123Q55 113 62 124L72 119L65 135L63 154L54 164Z"/>
+  <path d="M41 132H64M46 139L49 140M56 140L59 139M47 151H59M47 156H58"/>
+ </g>
+ <use href="#guardian" transform="translate(220 0) scale(-1 1)"/>
+ <path fill="#e4ba83" d="M7 236V221H24V208H196V221H213V236Z"/>
+ <path d="M24 221H196M75 215H145M65 229H155"/>
+</g>
+<g id="azadi" stroke-width="2.4">
+ <title>Azadi Tower, Tehran</title>
+ <path fill="#a5c6cf" d="M2 230L5 204L39 170L54 179L95 140L160 179L182 157L218 200V230Z" stroke="none"/>
+ <path fill="#f9f2df" d="M5 231Q73 148 72 26Q110 17 148 26Q147 148 215 231H162Q150 152 110 133Q70 152 58 231Z"/>
+ <path fill="#499ca6" d="M38 231Q56 142 110 111Q164 142 182 231H162Q150 152 110 133Q70 152 58 231Z"/>
+ <path fill="#e4dfce" d="M5 231Q73 148 72 26L84 45Q79 146 110 111Q56 142 38 231ZM215 231Q147 148 148 26L136 45Q141 146 110 111Q164 142 182 231Z"/>
+ <g fill="none" stroke="#978f80" stroke-width="1.4">
+ <path d="M84 45Q110 39 136 45M93 44Q93 102 110 111Q127 102 127 44M102 43L110 111L118 43M67 87Q110 79 153 87M61 112Q80 108 93 109M159 112L127 109M51 149L76 139M169 149L144 139M32 188L53 183M188 188L167 183"/>
+ <path stroke="#fdf9dd" d="M48 231Q64 149 110 122Q156 149 172 231M74 151L88 158M146 151L132 158M58 179L73 185M162 179L147 185M110 111V133"/>
+ </g>
+ <path stroke="#426b73" stroke-width="4" d="M90 32V37M100 31V36M110 30V35M120 31V36M130 32V37"/>
+ <path d="M2 232H218"/>
+</g>
+<g id="tire">
+ <circle r="30" fill="#403d44"/><circle r="19" fill="#faf2d9"/>
+ <path d="M-17 0H17M0 -17V17M-12 -12L12 12M-12 12L12 -12" stroke="#898583"/>
+ <circle r="8" fill="#a7c7c7"/>
+</g>
 <g id="cloud"><path fill="#fffdf3" d="M39 201C-9 196 0 137 44 143C32 65 129 61 138 117Q188 97 185 149C231 149 231 204 181 201Z"/></g>
 <g id="leg"><path fill="#ba7249" d="M-14 -6L-7 39L-10 77H6L10 38L14 -5Z"/><path fill="#443638" d="M-10 72L5 71L15 85H-12Z"/></g>
 </defs></svg>
@@ -194,13 +236,20 @@ main{perspective:115vw}
 <path fill="#528e97" d="M95 87L169 87L160 133L100 130Z"/><path stroke="#ffe199" stroke-width="5" d="M104 108l12 11 13-12 12 12 14-13"/>
 <path fill="#71443a" d="M93 78Q130 91 172 76L166 96H97Z"/>
 <path d="M242 84Q205 122 174 76M218 37L243 83L269 61" stroke="#674133"/>
-<use href="#bird" transform="translate(16 3) scale(.93)"/></g></svg><svg class="ride" role="img" aria-label="Bird on a walking dinosaur skeleton" viewBox="0 0 310 234"><g filter="url(#ink)">
-<g stroke="#48414a" stroke-width="17"><path d="M107 146L87 183L108 221H127M182 144L165 184L189 221H210M12 73Q102 196 215 74L238 49"/>
-<path stroke="#fff4d8" stroke-width="10" d="M107 146L87 183L108 221H127M182 144L165 184L189 221H210M12 73Q102 196 215 74L238 49"/></g>
-<path fill="#fff6df" d="M218 53Q227 -12 288 30L301 56L280 55L274 68L266 54L256 66L248 52L243 70H286Q262 98 220 77Z"/>
-<circle cx="247" cy="35" r="11" fill="#514454"/>
-<path stroke="#635764" stroke-width="8" d="M90 128q-5 24 24 36M117 124q-5 25 24 40M146 119q-4 28 21 38M177 104q0 26 23 37"/>
-<use href="#bird" transform="translate(12 24)"/></g></svg><svg class="ride" role="img" aria-label="Bird flying a folded paper airplane" viewBox="0 0 310 234"><g filter="url(#ink)">
+<use href="#bird" transform="translate(16 3) scale(.93)"/></g></svg><svg class="ride" role="img" aria-label="Bird driving a red convertible in Tehran" viewBox="0 0 310 234"><g filter="url(#ink)">
+<path fill="#b9dddf" d="M191 139L172 68Q184 57 196 77L224 139Z"/>
+<path fill="#78523f" d="M60 138V85Q76 74 87 90L105 140Z"/>
+<use href="#bird" transform="translate(-4 27) scale(1.05)"/>
+<path d="M157 135L177 104M163 94L191 114" stroke-width="6"/>
+<path fill="#d95f4c" d="M12 121L71 110L103 128H209Q292 127 297 172L291 201H20Q5 168 12 121Z"/>
+<path fill="#ffca95" d="M12 122L70 113L104 131H214L226 139H95Z"/>
+<path d="M102 131L110 183H185L201 132M123 149H137M267 166H294M269 174H296"/>
+<path d="M11 193H296" stroke="#ffe8be" stroke-width="8"/>
+<rect x="273" y="142" width="21" height="17" rx="7" fill="#ffe89a"/>
+<path fill="#a2c2c3" d="M4 186H33V199H4ZM269 186H304V199H269Z"/>
+<g transform="translate(69 195)"><use class="car-wheel" href="#tire"/></g>
+<g transform="translate(233 195)"><use class="car-wheel" href="#tire"/></g>
+</g></svg><svg class="ride" role="img" aria-label="Bird flying a folded paper airplane" viewBox="0 0 310 234"><g filter="url(#ink)">
 <use href="#bird" transform="translate(20 35)"/><path fill="#f9f7e9" d="M6 80L302 130L64 218L83 144Z"/>
 <path fill="#98b9d1" d="M83 144L302 130L117 163L64 218Z"/><path fill="#d7e8f4" d="M117 163L135 193L302 130Z"/></g></svg><div id="fold"></div></div><svg id="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 <nav><button aria-label="Previous stop">←</button><span aria-live="polite">Scroll or drag to ride</span><button aria-label="Next stop">→</button></nav>
@@ -215,7 +264,7 @@ const lands=[
  'linear-gradient(#99b87c 15%,#ecc9a2 16% 32%,#acc993 33%)',
  'linear-gradient(#8ac7d3,#6498bc 45%)',
  'linear-gradient(#edca8d,#f9dfae 20%,#e8b675 40%)',
- 'linear-gradient(#93859d,#c4b8cb 20%,#94859d 40%)',
+ 'linear-gradient(#a0bd8c 10%,#a09fa1 11% 32%,#bad49a 33%)',
  'linear-gradient(#b1cfe5,#f7f3e5 36%)'
 ];
 const garden=$('#garden'),world=$('#world'),stage=$('main');
@@ -225,13 +274,14 @@ function cutout(id,cls,box,left){
 const pages=lands.map((land,i)=>{
  const page=document.createElement('div');
  page.className='page';
+ if(i===2||i===3)page.classList.add('persia');
  page.style.setProperty('--land',land);
- page.innerHTML='<div class="floor"></div>'+cutout(['tree','beacon','dunes','ruin','cloud'][i],'landmark','220 240','auto');
+ page.innerHTML='<div class="floor"></div>'+cutout(['tree','beacon','persepolis','azadi','cloud'][i],'landmark','220 240','auto');
  if(!i){
    for(const pos of [1,70,80])page.innerHTML+=cutout('tree',pos===70?'sapling':'sapling small','220 240',pos+'vw');
    for(const pos of [7,61,93])page.innerHTML+=cutout('tuft','grass','90 55',pos+'vw');
  }else{
-   const colors=['','#549bc0','#efbd79','#897a95','#fcfcf5'];
+   const colors=['','#549bc0','#efbd79','#89b483','#fcfcf5'];
    page.innerHTML+=i===1?cutout('swell','edge wave','400 100','-1%'):
    '<svg class="edge" aria-hidden="true" viewBox="0 0 600 90" preserveAspectRatio="none"><path fill="'+colors[i]+'" stroke-width="1" d="M0 37Q87 -14 157 39T331 32T486 45T600 37V90H0Z"/></svg>';
  }
@@ -270,6 +320,7 @@ function render(){
  $('#post').inert=current!==0;
  const angle=p*innerWidth*310/$('#bike').clientWidth/49*180/Math.PI;
  for(const el of document.querySelectorAll('#bike use'))el.setAttribute('transform','rotate('+angle+')');
+ for(const wheel of document.querySelectorAll('.car-wheel'))wheel.setAttribute('transform','rotate('+(angle*49/30)+')');
  $('#pedal').setAttribute('transform','rotate('+angle/2+' 139 188)');
  for(const [i,leg] of document.querySelectorAll('.step').entries()){
    const x=leg.getAttribute('x');
