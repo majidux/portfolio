@@ -239,7 +239,7 @@ const pages=lands.map((land,i)=>{
  return page;
 });
 const mod=n=>((n%5)+5)%5;
-let position=0,target=0,frame=0,drag,stop=-1,timer,mouseX=0,mouseY=0;
+let position=0,target=0,frame=0,drag,stop=-1,lastFrame,mouseX=0,mouseY=0;
 function render(){
  const p=position,nearest=Math.round(p),current=mod(nearest);
  const f=p-nearest,fold=reduce.matches?0:Math.sin(Math.PI*f)**2;
@@ -277,16 +277,21 @@ function render(){
  }
  if(current!==stop){stop=current;$('nav span').textContent=labels[current]}
 }
-function tick(){
- position+=reduce.matches?target-position:(target-position)*.13;
- if(Math.abs(target-position)<.001)position=target;
+function tick(now){
+ const dt=Math.min(40,Math.max(0,now-lastFrame));
+ lastFrame=now;
+ const ease=reduce.matches?1:1-Math.exp(-dt/120);
+ position+=(target-position)*ease;
+ if(Math.abs(target-position)<.0001)position=target;
  render();
  frame=position===target?0:requestAnimationFrame(tick);
 }
 function go(value){
- clearTimeout(timer);
  target=value;
- if(!frame)frame=requestAnimationFrame(tick);
+ if(!frame){
+   lastFrame=performance.now();
+   frame=requestAnimationFrame(tick);
+ }
 }
 function step(n){go(Math.round(target)+n)}
 prev.onclick=()=>step(-1);
@@ -306,9 +311,12 @@ addEventListener('wheel',e=>{
  if(e.ctrlKey||drag)return;
  e.preventDefault();
  const amount=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
- const scale=e.deltaMode===1?32:e.deltaMode===2?innerHeight:1;
- go(target+Math.max(-1,Math.min(1,amount*scale/Math.min(510,innerHeight))));
- timer=setTimeout(()=>go(Math.round(target+Math.sign(amount)*.39)),180);
+ if(!amount)return;
+ const scale=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
+ const pixelsPerStop=Math.max(1600,innerWidth*1.2);
+ // Cancel pending momentum as soon as the wheel reverses.
+ const start=(target-position)*amount<0?position:target;
+ go(start+amount*scale/pixelsPerStop);
 },{passive:false});
 stage.onpointerdown=e=>{
  if(!e.isPrimary||e.target.closest('a,button'))return;
