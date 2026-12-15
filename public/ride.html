@@ -41,6 +41,42 @@ article+article{top:13%}
 #garden svg{width:34vw}
 nav{font-size:18px;gap:8px}}
 @media(max-height:500px){body{font-size:4.7vh}nav{bottom:1%;font-size:16px}button{height:32px}}
+html{scrollbar-width:none}
+main{background:#eee9df;perspective:150vw;touch-action:none}
+#world{position:absolute;inset:0;transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,4deg)) rotateZ(var(--roll,-1deg));transition:transform .32s ease-out}
+#paper{inset:-15% auto auto -20vw;height:120%;background-color:#f5f3ed;transform:translateZ(-4vw);background-position:12vw 0,0 0;background-size:100vw 100%,100% 100%}
+#road{inset:74% auto auto -30vw;width:570vw;height:115vh;transform-origin:var(--center,80vw) 0;transform:perspective(160vh) rotateX(68deg);background:repeating-linear-gradient(90deg,#544a372c 0 2px,transparent 2px 6vh),linear-gradient(#8b9b76,#b8cf99 11%,#eacaa9 11.5% 25%,#afc89a 26% 52%,#829771 52.3% 53%,#c2ce98 53%);border-top:2px solid #72825c}
+#garden{background:none;pointer-events:none}
+#garden svg{filter:drop-shadow(4px 4px 2px #4f39262b);bottom:24%}
+#garden .grass{bottom:9%}
+#garden .sapling{bottom:1%}
+#bike{bottom:14%;width:min(26vw,40vh);filter:drop-shadow(4px 5px 2px #53412733)}
+#plane,.mobile{position:absolute;top:6%;left:10%;width:min(29vw,49vh);transform-origin:50% -10%;animation:swing 6s ease-in-out infinite alternate;filter:drop-shadow(6px 7px 3px #53412725)}
+.mobile{width:min(26vw,40vh);top:9%;left:11%}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(5deg)}}
+#plane:hover,.mobile:hover{animation-duration:1s}
+article{left:45%;top:30%;font-size:min(2.4vw,4.4vh)}
+article+article{top:14%;left:44%;width:35%}
+h1{font-size:1.55em}
+h2{font-size:1.4em;padding:.6em;box-shadow:4px 6px 6px #37251124}
+#post{position:absolute;right:9%;top:8%;width:min(12vw,20vh);aspect-ratio:1;display:grid;place-content:center;background:#c7c3df;transform:rotate(-8deg);box-shadow:4px 4px 4px #41342728;text-align:center;font-size:min(2.6vw,4.6vh);line-height:1;color:#484058;text-decoration:none}
+#post:hover{transform:rotate(5deg)}
+#post b{color:#8e4945}
+nav{bottom:2%;font-size:19px}
+nav span,button{background:#fffaf0db;border:0;box-shadow:1px 2px 3px #55452d38}
+#grain{opacity:.22}
+@media(max-width:720px),(orientation:portrait){
+#plane,.mobile{top:3%;left:8%;width:min(41vw,24vh)}
+#post{right:12%;width:21vw;font-size:6vw;top:5%}
+article,article+article{top:26%;left:9%;width:80%;font-size:min(6.6vw,3.8vh)}
+article+article{top:22%;font-size:min(6vw,3.4vh)}
+h2{font-size:1.15em;padding:.3em}
+#bike{width:min(51vw,31vh);left:6%;bottom:18%}
+#garden svg{width:24vw}
+#road{transform:perspective(160vh) rotateX(73deg)}
+nav{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){#world{transition:none;transform:none}#plane,.mobile{animation:none}}
 </style>
 <main>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -52,14 +88,38 @@ nav{font-size:18px;gap:8px}}
 <path stroke="#b86064" d="M32 98q5 14 14 1t14 1M116 59q9 12 14 -1t14 0M87 116q8 11 15 -1M61 60l9 -5"/></g>
 <g id="tuft"><path fill="#84b263" d="M9 49L1 18L18 37L24 9L29 37L46 21L37 49"/><path d="M55 48L61 14"/><path fill="#fffdf3" d="M61 16C39 23 43 2 55 9C49 -8 73 -6 65 9C82 0 84 23 67 16C78 32 51 35 61 16Z"/><circle cx="62" cy="13" r="4" fill="#ffb628"/></g>
 </defs></svg>
-<div id="paper"></div><div id="road"></div><div id="garden"></div>
+<div id="world"><div id="paper"></div><div id="road"></div><div id="garden"></div>
 <svg id="plane" viewBox="0 0 340 172" aria-hidden="true"><g filter="url(#ink)">
-<path fill="#91bce1" d="M9 92L16 11Q28 -3 44 14L83 57Q248 3 300 58Q362 116 267 123L83 110L20 119Z"/>
+<path d="M170 -300V47" stroke="#996747"/><path fill="#91bce1" d="M9 92L16 11Q28 -3 44 14L83 57Q248 3 300 58Q362 116 267 123L83 110L20 119Z"/>
 <path fill="#fffef5" d="M13 68L16 11Q28 -3 44 14L83 57Q248 3 300 58Q330 84 319 96Q127 111 13 68Z"/>
 <path fill="#fffdf5" d="M152 95L233 80L166 159Q135 184 152 95Z"/>
 <path fill="#94bed9" d="M262 39Q300 41 316 73Q273 78 262 39Z"/>
 <g fill="#b9ddf1"><circle cx="110" cy="72" r="11"/><circle cx="151" cy="65" r="11"/><circle cx="193" cy="60" r="11"/></g>
 <path d="M36 35l12 15 -12 12M26 50h10"/></g></svg>
+<a id="post" href="#about"><b>ABOUT</b> ME ↝</a>
+<svg class="mobile" viewBox="0 0 300 180" aria-hidden="true"><g filter="url(#ink)">
+<path d="M149 -300V30" stroke="#996747"/>
+<path fill="#adc6e1" d="M63 27Q10 35 7 147Q9 195 74 132H224Q284 193 292 147Q283 34 235 26Z"/>
+<path fill="#fffdf3" d="M65 55H86V73H105V94H86V112H65V94H46V73H65Z"/>
+<circle fill="#e88e79" cx="239" cy="68" r="13"/><circle fill="#ffe08e" cx="211" cy="94" r="13"/>
+<path d="M131 94h10m16 0h10M135 61q14 15 28 0"/></g></svg>
+<svg class="mobile" viewBox="0 0 300 180" aria-hidden="true"><g filter="url(#ink)">
+<path d="M150 -300V12" stroke="#996747"/>
+<rect fill="#efd4a8" x="33" y="12" width="234" height="144" rx="14"/>
+<rect fill="#496164" x="46" y="25" width="208" height="117" rx="9"/>
+<path stroke="#fff4cc" stroke-width="8" d="M115 57L83 81L115 108M166 46L139 118M188 57L219 81L188 108"/>
+<path fill="#fff6de" d="M5 153H295L277 174H23Z"/></g></svg>
+<svg class="mobile" viewBox="0 0 300 180" aria-hidden="true"><g filter="url(#ink)">
+<path d="M150 -300V32" stroke="#996747"/>
+<path fill="#e69879" d="M9 34H291V165H9Z"/>
+<path fill="#fff7d9" d="M19 18Q90 2 150 35Q207 2 281 18V149Q206 133 150 162Q92 136 19 149ZM150 35V162"/>
+<path stroke="#6792ae" d="M41 49l74 5M41 72l82 5M41 95l67 5M41 118l81 5M179 106l78 -7M179 129l59 -6"/>
+<path fill="#f3cf6c" d="M215 36L222 53L243 52L228 66L234 84L216 74L199 85L203 66L189 54L208 53Z"/></g></svg>
+<svg class="mobile" viewBox="0 0 300 180" aria-hidden="true"><g filter="url(#ink)">
+<path d="M150 -300V16" stroke="#996747"/>
+<path fill="#faf6e9" d="M23 15H277V168H23Z"/><path fill="#bbd5ee" d="M23 168L150 65L277 168Z"/>
+<path fill="#fffbee" d="M23 15L150 115L277 15Z"/>
+<path fill="#e78674" d="M150 123C91 87 135 64 150 90C170 61 206 95 150 123Z"/></g></svg>
 <section>
 <article><p>Hey, I’m</p><h1><span>Majid Darvishnejad</span>Software Engineer</h1><p>Come along for a little ride! ☺</p></article>
 <article inert><h2>About me</h2><p>I build web apps with React, NestJS and PostgreSQL.</p><p>When I close my laptop, I’m usually playing a game or watching a movie.</p></article>
@@ -82,7 +142,7 @@ nav{font-size:18px;gap:8px}}
 <circle cx="152" cy="32" r="5" fill="#352f2d"/><path d="M133 11l-9 -8M137 10l2 -8"/>
 <path fill="#e76c41" d="M132 50Q145 81 188 77Q153 93 127 72"/>
 <path fill="#76b1ba" d="M101 43Q109 52 132 45L122 57L96 54L62 65L82 45Z"/></g></g></svg>
-<svg id="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</div><svg id="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 <nav><button aria-label="Previous stop">←</button><span aria-live="polite">Scroll or drag to ride</span><button aria-label="Next stop">→</button></nav>
 </main>
 <script>
@@ -102,7 +162,11 @@ let stop=-1,drag;
 function render(){
  const p=4*scrollY/(document.documentElement.scrollHeight-innerHeight);
  const shift=(el,n)=>el.style.translate=-p*n+'vw 0';
- shift($('#paper'),37);shift($('#road'),97);shift($('#garden'),100);shift($('#plane'),55);
+ shift($('#paper'),37);shift($('#road'),97);$('#road').style.setProperty('--center',(80+p*97)+'vw');shift($('#garden'),100);
+ shift($('#plane'),100);shift($('#post'),100);
+ document.querySelectorAll('.mobile').forEach((el,i)=>el.style.translate=(i+1-p)*100+'vw 0');
+ $('#post').inert=p>.55;
+ $('#world').style.setProperty('--roll',(-1+1.6*Math.sin(p*2))+'deg');
  cards.forEach((card,i)=>{card.style.translate=(i-p)*100+'vw 0';card.inert=Math.abs(i-p)>.58});
  const angle=p*innerWidth*310/$('#bike').clientWidth/49*180/Math.PI;
  for(const el of document.querySelectorAll('#bike use'))el.setAttribute('transform','rotate('+angle+')');
@@ -118,13 +182,19 @@ next.onclick=()=>go(Math.floor(scrollY/innerHeight+.001)+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(stop+1);if(e.key==='ArrowLeft')go(stop-1)});
 const stage=$('main');
 stage.onpointerdown=e=>{
- if(e.target.closest('a,button')||e.pointerType==='touch')return;
+ if(e.target.closest('a,button'))return;
  stage.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,start:scrollY}
 };
-stage.onpointermove=e=>{if(!drag)return;
+$('#post').onclick=e=>{e.preventDefault();go(1)};
+stage.onpointermove=e=>{
+ if(!drag){
+   $('#world').style.setProperty('--yaw', (6-5*e.clientX/innerWidth)+'deg');
+   $('#world').style.setProperty('--pitch',(e.clientY/innerHeight-.5)*3+'deg');
+   return;
+ }
  const dx=(drag.x-e.clientX)/innerWidth*innerHeight,dy=drag.y-e.clientY;
  scrollTo(0,drag.start+(Math.abs(dx)>Math.abs(dy)?dx:dy))};
-stage.onlostpointercapture=()=>drag=null;
+stage.onlostpointercapture=()=>{if(drag){drag=null;go(Math.round(scrollY/innerHeight))}};
 addEventListener('scroll',render);addEventListener('resize',render);render();
 </script></html>
 
